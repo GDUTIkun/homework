@@ -144,7 +144,7 @@ a、b、c、d 分别代表恒压频比、
 \subsection{Simulink}
 
 \reportfigure[width=.95\linewidth]{figures/a/整体图.png}
-  {恒压频比控制）}{fig:a-system}
+  {恒压频比控制}{fig:a-system}
 
 \newpage
 图~\ref{fig:a-control} 中，频率给定一路乘 \(2\pi\) 并积分得到电角度，
@@ -160,7 +160,7 @@ a、b、c、d 分别代表恒压频比、
 对应转速 \(300\,\rpm\)，零速点转矩为 \(61.0\,\nm\)。
 
 \reportfigure[width=.69\linewidth]{figures/a/vf_a_torque_speed.png}
-  {恒压频比机械特性（\(25\,\mathrm{Hz}\)，\(700\,\mathrm{V}\) 直流母线）}{fig:a-speed}
+  {恒压频比机械特性}{fig:a-speed}
 
 \clearpage
 \section{恒定子磁通控制（b）}\label{sec:b}
@@ -229,7 +229,7 @@ a、b、c、d 分别代表恒压频比、
 转子支路与励磁支路的导纳
 \(Y'_r=s/(R'_r+js\omega_1 L'_{lr})\) 和 \(Y_m=1/(j\omega_1 L_m)\)，
 用 \(\phasor{I}_s=(Y'_r+Y_m)\phasor{E}_g^\ast\) 估算定子电流。
-模块将定子阻抗压降换算为三相补偿量，再与参考信号相加并限幅。实现见代码~\ref{lst:airgap}。
+模块将定子阻抗压降换算为三相补偿量，再和参考信号相加并限幅。
 
 \reportfigure[width=.95\linewidth]{figures/c/整体图.png}
   {恒气隙磁通控制总体模型}{fig:c-system}
@@ -261,7 +261,6 @@ a、b、c、d 分别代表恒压频比、
 \subsection{控制原理}
 保持折算转子感应电动势与定子角频率之比 \(E'_r/\omega_1\) 恒定，可维持转子全磁通
 \(\Phi_{mr}\)。端电压给定需补偿定子电阻、定子漏抗及折算转子漏抗上的压降。
-按教材~\cite{ruan2016} 式~(6-53)，\(I'_r=E'_r/(R'_r/s)\)，代入式~(6-54) 得
 \begin{equation}
   T_e=3n_p\left(\frac{E'_r}{\omega_1}\right)^2\frac{s\omega_1}{R'_r},
   \qquad
@@ -276,7 +275,7 @@ a、b、c、d 分别代表恒压频比、
 再由 \(\phasor{E}_g=\phasor{E}'^{\ast}_r+j\omega_1 L'_{lr}\phasor{I}'_r\)
 估算气隙电动势和励磁电流。励磁电流与转子折算电流之和给出定子电流。
 模块将定子阻抗压降与转子漏抗压降之和换算成三相补偿量，与参考相加后限幅。
-实现见代码~\ref{lst:rotor}。
+
 
 \reportfigure[width=.95\linewidth]{figures/d/整体图.png}
   {恒转子磁通控制总体模型}{fig:d-system}
@@ -288,10 +287,8 @@ a、b、c、d 分别代表恒压频比、
 \lstinputlisting[caption={恒转子磁通的定、转子压降计算},label={lst:rotor}]{figures/d/Rotor_Drop_From_Slip.m}
 
 \subsection{仿真结果}
-在 \(850\,\mathrm{V}\) 工况下，图~\ref{fig:d-flux} 中的平均转子磁链幅值在
-\(0.957\)～\(1.018\,\mathrm{pu}\) 之间，相对于 \(1\,\mathrm{pu}\) 给定值的最大绝对偏差为 \(4.3\%\)。
 对图~\ref{fig:comparison} 中 d 曲线的 41 个点作线性拟合，
-所得斜率为 \(0.488\,\nm/(\rpm)\)，决定系数 \(R^2=0.999\)，与式~\eqref{eq:er} 的线性趋势一致。
+所得斜率为 \(0.488\,\nm/(\rpm)\)，与式~\eqref{eq:er} 的线性趋势一致。
 
 \reportfigure[width=.61\linewidth]{figures/d/vf_d_rotor_flux.png}
   {转子磁链幅值（\(25\,\mathrm{Hz}\)，\(850\,\mathrm{V}\) 直流母线）}{fig:d-flux}
@@ -299,13 +296,9 @@ a、b、c、d 分别代表恒压频比、
 \clearpage
 \section{四种控制方式的综合比较与结论}\label{sec:comparison}
 
-本节统一使用 \(25\,\mathrm{Hz}\)、\(850\,\mathrm{V}\) 的原仿真记录~\cite{simulation}，
-其中 b 对应计入励磁支路的旧版补偿算法。
-图~\ref{fig:comparison} 沿用文献~\cite{ruan2016} 图~6-13 的坐标，即横轴为电磁转矩、纵轴为转速。
-表~\ref{tab:comparison} 的转速降落由靠近同步转速一侧的相邻扫速点线性插值得到。
 
 \reportfigure[width=.67\linewidth]{figures/d/vf_d_torque_speed.png}
-  {四种 VVVF 控制的机械特性（\(25\,\mathrm{Hz}\)，\(850\,\mathrm{V}\) 直流母线）}{fig:comparison}
+  {四种 VVVF 控制的机械特性}{fig:comparison}
 
 \begin{table}[H]
   \centering
