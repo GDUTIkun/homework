@@ -1,0 +1,27 @@
+\contentsline {section}{\numberline {一}引言}{1}{section.1}%
+\contentsline {section}{\numberline {二}癌症与“治愈”的科学内涵}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}癌症是一组细胞调控失常的疾病}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}治愈、完全缓解与五年生存率并不等同}{2}{subsection.2.2}%
+\contentsline {section}{\numberline {三}癌症为何难治：细胞层面的解释}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}肿瘤异质性与克隆演化}{2}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}微环境、免疫逃逸与转移}{2}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}残留病灶与正常组织保护的双重约束}{3}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}从残留风险到分子监测：治疗并非越多越好}{3}{subsection.3.4}%
+\contentsline {section}{\numberline {四}癌症可以治愈的现实证据与治疗路径}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}癌种和分期不同，治疗结局差异明显}{4}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}部分发生转移的癌症仍可能治愈}{4}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}分化治疗的启示：从细胞异常找到干预环节}{4}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}规范综合治疗是实现治愈的重要基础}{5}{subsection.4.4}%
+\contentsline {section}{\numberline {五}新疗法拓展了可能性，也存在边界}{5}{section.5}%
+\contentsline {subsection}{\numberline {5.1}靶向治疗：从疾病名称走向分子特征}{5}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}免疫治疗：长期获益不等于普遍治愈}{5}{subsection.5.2}%
+\contentsline {section}{\numberline {六}从细胞健康走向全程健康管理}{6}{section.6}%
+\contentsline {subsection}{\numberline {6.1}降低风险，不能只依赖患病后的治疗}{6}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}合理筛查与及时诊治需要并重}{6}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}长期随访、生活质量与医疗可及性}{7}{subsection.6.3}%
+\contentsline {section}{\numberline {七}作为课程学习者的理解与思考}{7}{section.7}%
+\contentsline {subsection}{\numberline {7.1}我对“可以治愈”的理解：用条件判断替代笼统判断}{7}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}我对“健康”的理解：兼顾生存时间与生活质量}{7}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}我能落实的行动：证据意识、风险预防与共情}{7}{subsection.7.3}%
+\contentsline {section}{\numberline {八}结论}{8}{section.8}%
+\contentsline {section}{参考文献}{9}{section*.4}%

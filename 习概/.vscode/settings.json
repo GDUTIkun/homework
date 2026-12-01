@@ -1,0 +1,4 @@
+{
+  "latex-workshop.latex.build.enableMagicComments": false,
+  "latex-workshop.latex.recipe.default": "latexmk: xelatex（推荐）"
+}

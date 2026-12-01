@@ -1,0 +1,379 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 编译；参考文献随正文内置，无需单独运行 BibTeX。
+% 论证框架：提出问题 -> 界定治愈 -> 解释细胞机制 -> 检视临床证据
+%           -> 评价新疗法 -> 联系健康管理 -> 提出学生观点 -> 回答问题。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+
+\usepackage[margin=2.6cm,footskip=1.2cm]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs,tabularx,array}
+\usepackage{caption}
+\usepackage[superscript]{cite}
+\usepackage{xurl}
+\usepackage{tocloft}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setstretch{1.5}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\ctexset{
+  section={format=\heiti\zihao{4},number=\arabic{section},
+    aftername=\quad,beforeskip=1.1\baselineskip,afterskip=.5\baselineskip},
+  subsection={format=\heiti\zihao{-4},
+    aftername=\quad,beforeskip=.75\baselineskip,afterskip=.3\baselineskip}
+}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=8pt}
+\setlength{\textfloatsep}{1.1\baselineskip}
+\setlength{\intextsep}{1.1\baselineskip}
+\makeatletter
+\renewcommand{\@citess}[1]{\textsuperscript{[#1]}}
+\makeatother
+\urlstyle{same}
+\mathchardef\UrlBigBreakPenalty=10000
+\Urlmuskip=0mu plus 1mu minus .2mu
+\pagestyle{plain}
+\renewcommand{\contentsname}{目\quad 录}
+\setcounter{tocdepth}{2}
+\renewcommand{\cfttoctitlefont}{\hfill\heiti\zihao{3}}
+\renewcommand{\cftaftertoctitle}{\hfill\null}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{20pt}
+\renewcommand{\cftsecfont}{\heiti}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{8pt}
+\setlength{\cftbeforesubsecskip}{2pt}
+\cftsetindents{section}{0em}{2em}
+\cftsetindents{subsection}{2em}{3em}
+\renewenvironment{abstract}{
+  \begin{center}\heiti\zihao{4}摘\quad 要\end{center}
+  \begingroup\zihao{-4}\setstretch{1.45}\noindent\hspace*{2em}\ignorespaces
+}{\par\endgroup\vspace{.8em}}
+
+\begin{document}
+\pagenumbering{Roman}
+
+\begin{center}
+  {\heiti\zihao{2}癌症可以治愈吗？\par}
+  \vspace{.6em}
+  {\zihao{4}——从细胞机制到临床证据的思考\par}
+  \vspace{.8em}
+  {\zihao{5}《细胞与人体健康》课程论文\par}
+\end{center}
+\vspace{1em}
+
+\begin{abstract}
+癌症可以治愈吗？这一问题既涉及癌细胞能否被清除，也涉及如何判定治疗成功、如何理解患者的健康。本文采用文献综述与案例比较的方法，从细胞稳态、克隆演化和免疫调控出发，结合肿瘤登记资料与临床试验讨论治愈的条件。分析表明，肿瘤异质性、细胞可塑性、转移及残留病灶，使病灶缩小和完全缓解不能直接等同于永久治愈；治疗还受到正常组织耐受性的约束。睾丸生殖细胞肿瘤、急性早幼粒细胞白血病及晚期黑色素瘤的治疗证据，分别说明治疗敏感性、明确的分子机制和免疫干预能够改变疾病结局。循环肿瘤DNA指导术后治疗的研究，则提示治疗进步也包括在保持疗效的前提下减少不必要的治疗。作为课程学习者，本文主张将“癌症能否治愈”理解为需要明确癌种、患者条件与观察终点的具体问题，同时以证据判断新疗法，以生活质量评价健康恢复，以共情和公平看待患者的现实处境。
+\end{abstract}
+
+\noindent\textbf{关键词：}癌症；细胞周期；肿瘤异质性；治愈；健康管理
+
+\clearpage
+{\setstretch{1.12}\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+
+\section{引言}
+
+在日常讨论中，癌症常被赋予两种截然不同的印象：有人认为确诊癌症就意味着生命进入倒计时，也有人因看到新药报道而相信癌症已经能够被普遍攻克。这两种判断都把复杂的疾病群压缩成了单一结论。世界卫生组织指出，许多癌症在早期被发现并获得适当治疗时，具有较高的治愈机会；与此同时，治疗资源和医疗服务的可及性仍影响患者结局。\cite{who}
+
+“细胞与人体健康”课程提示我们，人体健康并不意味着细胞永远不发生变化，而是细胞的增殖、分化、死亡及相互协作能够维持相对稳定。癌症的特殊性在于，一部分源于人体自身的细胞逐渐突破这些调控，损害组织功能。因此，讨论癌症能否治愈，既需要理解异常细胞如何产生和存活，也需要考察治疗能否在保护正常组织的条件下持续控制疾病。
+
+本文围绕三个问题展开：医学上的“治愈”究竟指什么，癌症为何难以被彻底清除，以及哪些证据支持部分癌症可以治愈。本文属于课程综述，所用登记数据用于说明群体差异，临床试验用于说明特定治疗的效果，不据此估算某位患者的个人预后。
+
+作为学习这门课程的学生，我希望进一步追问：如果癌细胞来自人体自身，治疗如何尽可能清除它们，同时保护正常细胞？如果患者已经多年没有复发，为什么医学仍谨慎使用“治愈”一词？这些问题使本文的关注点落在细胞机制如何影响治疗、证据能够支持多大范围的结论，以及这种理解对普通人的健康观有什么意义。
+
+\section{癌症与“治愈”的科学内涵}
+
+\subsection{癌症是一组细胞调控失常的疾病}
+
+正常细胞的分裂通常受到生长信号、细胞周期检查点和组织环境的共同约束。发生损伤时，细胞可以启动修复、停止分裂，或者通过程序性死亡退出组织。癌变则涉及多个调控环节逐步失衡。例如，原癌基因异常激活可能增强生长信号，抑癌基因失活可能削弱增殖限制，DNA修复功能受损则可能促进更多异常积累。\cite{nciwhat}这些改变并不是所有癌症都遵循同一条固定路线，而是形成不同的分子特征与治疗敏感性。
+
+从功能上看，癌细胞可能表现出持续增殖、抵抗细胞死亡、逃避免疫清除以及侵袭转移等能力。\cite{hanahan}恶性肿瘤还存在于具体的组织环境中，与免疫细胞、成纤维细胞和血管等成分发生联系。因此，仅用“长了一个肿块”理解癌症并不充分；部分血液系统恶性肿瘤甚至不形成通常意义上的实体肿块。\cite{nciwhat}
+
+从课程中细胞周期与分化的关系出发，我的理解是，正常组织需要细胞在适当时间增殖，并维持适当的功能身份。某些细胞一旦获得持续生存和扩增的优势，其“自身繁殖成功”就可能破坏机体整体的稳态。由此，治疗需要找到异常细胞更为依赖的环节，形成相对于正常组织的作用差异。后文的分化治疗与靶向治疗案例，正可以说明这种思路如何转化为临床干预。
+
+\subsection{治愈、完全缓解与五年生存率并不等同}
+
+严格意义上的治愈意味着治疗后癌症被清除，且今后不再复发。但临床观察无法在某个时点证明未来绝不会复发，因此通常结合癌种、治疗反应和长期随访判断治愈的可能性。完全缓解是指可观察到的癌症体征和症状消失，并不保证体内不存在残留癌细胞。即使多年没有发现疾病，部分癌症仍可能出现晚期复发。\cite{prognosis}
+
+五年生存率是群体统计指标，并不是患者只能存活五年，也不是统一的治愈标准。五年相对生存率通过比较患者的实际生存与可比一般人群的预期生存，估计癌症相关的生存损失。\cite{prognosis}其数值可以包含仍在接受治疗或带瘤生存的人。由此可见，讨论治疗效果时，应区分病灶缩小、完全缓解、长期无病生存和治愈，避免把不同层次的结局混为一谈。
+
+我认为，理解治愈还需要区分“观察到的事实”和“对未来的判断”。检查未发现病灶，是对当前状态的描述；判断复发风险已经很低，需要更长时间和更多信息支持。承认这种不确定性有助于合理安排随访，也能避免患者把一次复查异常理解为此前治疗毫无意义。医学上的谨慎，应转化为有依据的长期观察与沟通。
+
+\section{癌症为何难治：细胞层面的解释}
+
+\subsection{肿瘤异质性与克隆演化}
+
+同一肿瘤内部的细胞并不完全相同。随着细胞繁殖，不同遗传改变及细胞状态逐渐形成，使肿瘤中出现对药物敏感程度不同的细胞群。治疗清除了大量敏感细胞后，原本占比较低的耐药细胞可能存活并继续扩增。这种治疗选择压力下的克隆演化，是解释复发和耐药的重要思路。\cite{greaves}
+
+这一机制包含重要的时间关系：耐药变异可以在治疗前就已存在，治疗改变了不同细胞群的生存机会。\cite{greaves}因此，不能把耐药简单解释成药物“把所有细胞变得更强”。也正因为不同细胞群依赖的机制可能不同，联合治疗具有生物学依据；不过，是否真正改善结局仍需临床证据，并要考虑毒性是否叠加。机制上的合理性与临床上的有效性，属于需要分别检验的两个层次。
+
+此外，癌细胞还可能通过改变基因表达和分化状态适应环境，而不一定需要先获得新的基因突变。细胞可塑性使肿瘤成为会变化的治疗对象。\cite{luond}这解释了为什么最初有效的药物后来可能失效，也说明治疗前的一次检测未必能够完整反映后续病情。对癌症的控制因此常常需要持续评估，而不是完成一次干预就结束。
+
+\subsection{微环境、免疫逃逸与转移}
+
+癌细胞的生存依赖其所处环境。异常血管、局部缺氧以及免疫抑制等因素，可能共同影响药物作用和免疫清除。肿瘤细胞及周围正常细胞之间的相互作用，使疾病具有超出单个细胞异常的复杂性。\cite{hanahan}例如，部分癌细胞能够降低自身被免疫系统识别的机会，或者利用抑制性信号减弱免疫攻击。\cite{immunotherapy}
+
+当癌细胞离开原发部位并在其他器官形成病灶时，局部切除的作用范围便受到限制。转移病灶与原发病灶之间还可能具有不同的细胞组成和治疗反应。\cite{luond}因此，影像上一个肿块的消失，并不必然意味着整个疾病过程已经终止。对于存在系统性播散风险的患者，需要根据具体病情考虑全身治疗。
+
+\subsection{残留病灶与正常组织保护的双重约束}
+
+现有检查都有检测限。“未发现肿瘤”表示在当前方法和时点下未检出病变，并不等于能够证明每一个癌细胞都已消失。少量残留细胞可能在一段时间后再次增殖，这也是完全缓解之后仍需随访的原因。\cite{prognosis}一个数学示意可以帮助理解病灶缩小与彻底清除之间的距离：假设某病灶含有\(10^9\)个癌细胞，即使数量减少99.9\%，仍有\(10^6\)个细胞留下。这仅是数量计算，不代表真实肿瘤的固定细胞数或某种治疗的杀伤率。它提示我，影像上明显好转与消除全部复发来源，可能是难度不同的任务。辅助治疗的意义，正需要放在这种残留风险中理解。
+
+治疗也不能仅以增加强度为目标。癌细胞来自人体自身，许多生物过程与正常细胞共享。化疗等治疗在作用于癌细胞的同时，也可能影响正常组织。\cite{chemotherapy}实际方案需要同时考虑肿瘤清除能力、患者耐受性和长期功能。治愈的难点因此包含两个要求：尽可能消除持续生长和复发的来源，同时让患者能够承受治疗并恢复生活。
+
+\subsection{从残留风险到分子监测：治疗并非越多越好}
+
+循环肿瘤DNA（ctDNA）是肿瘤来源的DNA片段，可通过血液检测为术后残留风险提供线索。DYNAMIC随机研究纳入455例接受手术的II期结肠癌患者，比较ctDNA指导与常规临床病理特征指导的术后管理。前者接受辅助化疗的比例为15\%，后者为28\%；两年无复发生存率分别为93.5\%和92.4\%，达到研究预设的非劣效标准。\cite{dynamic2022}
+
+随后发表的五年结果显示，两组无复发生存率分别为88.3\%和87.2\%，差值的95\%置信区间为负5.8至8.0个百分点。\cite{dynamic2025}这为更有选择地使用化疗提供了支持，但不能据此断言两种策略在所有患者中完全相同，更不能把ctDNA阴性解释为绝对没有癌细胞。两年非劣效结论与五年随访结果，也应按各自的分析范围理解。
+
+这个研究让我认识到，治疗进步还可以表现为减少不必要的损伤。其证据适用于研究所限定的癌种、分期与检测流程，尚不能被改写成所有癌症患者术后都可据一次血液检测决定是否化疗。分子检测的价值，最终应体现在是否改善决策和患者结局上。
+
+\section{癌症可以治愈的现实证据与治疗路径}
+
+\subsection{癌种和分期不同，治疗结局差异明显}
+
+表\ref{tab:survival}列出美国国家癌症研究所SEER项目公布的两类癌症分期生存数据。女性乳腺癌与胰腺癌之间，以及同一癌种局限期与远处转移期之间，均存在明显差异。\cite{breast,pancreas}这些数据说明，回答“癌症可以治愈吗”时，首先必须说明是哪一种癌症、处于什么阶段。
+
+\begin{table}[htbp]
+\centering
+\caption{两类癌症按诊断时扩散范围划分的五年相对生存率}
+\label{tab:survival}
+\zihao{5}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{8pt}
+\begin{tabularx}{\textwidth}{@{}Xccc@{}}
+\toprule
+癌种 & 局限于原发部位 & 区域扩散 & 远处转移 \\
+\midrule
+女性乳腺癌 & 100.0\% & 87.5\% & 33.8\% \\
+胰腺癌     & 43.6\%  & 17.0\% & 3.4\% \\
+\bottomrule
+\end{tabularx}
+\vspace{0.6em}
+\begin{minipage}{\textwidth}
+\zihao{5}\setstretch{1.2}
+注：数据来源为SEER 21（不含伊利诺伊州），诊断年份为2016至2022年；女性乳腺癌为女性人群，胰腺癌为男女合计，均为所有种族。分组依据SEER汇总分期，不等同于逐一对应的临床TNM分期。以上为美国登记人群估计，不代表中国患者的预后，也不是治愈率。相对生存率100.0\%不表示所有患者均无复发或死亡。\cite{breast,pancreas}
+\end{minipage}
+\end{table}
+
+比较时还应保持克制：登记资料不是随机试验，分期之间的差异不能直接解释为某种筛查或治疗带来的全部因果效果。不同癌种的生物学行为、患者构成及治疗条件均可能不同。较高生存率支持对治疗前景保持信心，却不能据此向每位患者作出相同承诺。
+
+对这组数据，我的理解有两层：同一癌种内，扩散范围与预后密切相关；不同癌种之间，即使都被归为局限期，结局也可能相差很大。因此，“只要早发现就一定能治好”的说法超出了这些数据能够支持的范围。早期诊治具有价值，但肿瘤本身的生物学特征仍然重要。这也说明，面向公众传播癌症知识时，应同时交代癌种、分期和统计指标。
+
+\subsection{部分发生转移的癌症仍可能治愈}
+
+“早期更有机会治愈”不意味着“转移后一定无法治愈”。睾丸生殖细胞肿瘤是具有代表性的例子。NCI治疗资料指出，睾丸癌具有较高可治愈性，即使某些患者就诊时已有广泛转移，仍可能以治愈为治疗目标。治疗需结合组织学类型、分期和预后风险，合理使用手术及以铂类为基础的化疗等措施。\cite{testicular}
+
+这一例子表明，扩散范围虽然重要，肿瘤对治疗的敏感性同样关键。但不能把某一种肿瘤的成功推广到所有转移性癌症。科学论证既要承认已有的治愈事实，也要明确其适用范围；否则，“癌症可以治愈”就容易被误读为不分条件的保证。
+
+\subsection{分化治疗的启示：从细胞异常找到干预环节}
+
+急性早幼粒细胞白血病（APL）为理解细胞分化与治疗的关系提供了具体案例。典型APL具有PML::RARA融合异常，干扰与视黄酸受体相关的分化调控，使异常早幼粒细胞的成熟过程受阻。全反式维甲酸可促进细胞分化，三氧化二砷具有促凋亡等作用；二者是APL的重要治疗药物。\cite{aplbiology}这一疾病类型说明，细胞分化与细胞数量都可以成为治疗关注的环节，也解释了为什么理解特定异常能够帮助寻找不同于一般细胞毒性治疗的干预方法。
+
+Lo-Coco等对低至中危APL患者开展的随机试验中，全反式维甲酸联合三氧化二砷组的两年无事件生存率为97\%，全反式维甲酸联合化疗组为86\%。\cite{lococo}这里的“无事件生存”是研究定义的复合终点，不能改称永久治愈率；结果也不能直接推广到所有白血病、高危APL或所有年龄人群。
+
+这一案例对我的启发是，细胞机制与临床治疗之间可以建立清楚的因果思路：识别关键异常，设计对应干预，再用患者结局检验效果。不过，分化治疗在APL中的成功有明确的疾病基础。它支持针对机制寻找治疗机会，也要求我们尊重不同癌症之间的差异，不能把“让癌细胞恢复正常”当作已经普遍实现的方案。
+
+\subsection{规范综合治疗是实现治愈的重要基础}
+
+手术和放疗主要针对特定部位的病灶，化疗等系统治疗则可用于处理更广泛的疾病风险。\cite{treatment}临床可能在手术前给予治疗以缩小病灶，也可能在手术后给予辅助治疗，以降低残留病变导致复发的风险。治疗的组合与先后顺序，应依据具体癌种和证据确定。\cite{chemotherapy}
+
+因此，“切除了肿瘤”与“完成了全部治疗”不是同一概念。病理诊断、分期评估、治疗实施及后续监测构成相互衔接的过程。对患者而言，真正影响结局的往往不仅是获得某一种药物，还包括能否及时确诊、接受适合自身病情的方案并完成必要的治疗。
+
+\section{新疗法拓展了可能性，也存在边界}
+
+\subsection{靶向治疗：从疾病名称走向分子特征}
+
+靶向治疗针对参与癌细胞生长、分裂和扩散的特定分子发挥作用。它体现了细胞生物学知识向临床的转化：同一器官来源的癌症，可以因分子特征不同而采用不同治疗。许多情况下，需要通过相应检测确认是否存在可干预靶点，而不是仅凭“癌症”这一名称选择药物。\cite{targeted}
+
+但靶向明确并不意味着必然根治。靶点可能发生改变，癌细胞也可能利用其他通路维持生存，导致耐药；靶向药物同样存在不良反应。\cite{targeted}评价其价值应回到具体适应证：有的治疗能够降低复发风险，有的主要延缓进展、延长生存。两者都具有临床意义，但不能使用同一个“治愈”标签概括。
+
+\subsection{免疫治疗：长期获益不等于普遍治愈}
+
+免疫治疗通过帮助免疫系统识别和攻击癌症发挥作用。例如，免疫检查点抑制剂能够阻断部分抑制性信号，使免疫细胞更有效地参与抗肿瘤反应。其效果存在个体差异，也可能因免疫反应影响正常组织而产生不良反应。\cite{immunotherapy}
+
+以PD-1与PD-L1为例，二者结合可以向T细胞传递抑制信号，部分肿瘤借此减弱免疫攻击。阻断这一相互作用，有助于恢复抗肿瘤反应；但检查点原本也承担限制过强免疫反应、保护正常组织的作用。\cite{checkpoint}由此可以理解，疗效与免疫相关损伤来自同一调控系统的不同后果。对我而言，这比“免疫力越强越好”的说法更能解释人体健康：免疫活动需要合适的识别、强度和调控。
+
+CheckMate 067随机临床试验对945例既往未接受治疗的晚期黑色素瘤患者进行比较。最终十年随访显示，纳武利尤单抗联合伊匹木单抗组、纳武利尤单抗组和伊匹木单抗组的十年总生存率分别为43\%、37\%和19\%。\cite{wolchok}这说明，一部分晚期癌症患者能够获得持续多年的生存获益。
+
+然而，总生存率衡量的是随访时仍然存活的比例，不能直接解释为无病比例或治愈率。该研究的结论也有特定癌种、入组条件与治疗方案作为前提。新疗法带来的希望，应建立在明确结局指标和适用人群的基础上，而不能仅凭个别成功案例扩大为对所有癌症的判断。
+
+比较三个治疗组时，还应注意其对照组本身也接受免疫治疗，因此43\%与19\%反映的是特定方案之间的差异，不能改写成“治疗与不治疗”的差异。\cite{wolchok}这一点提醒我，阅读新药新闻时，既要看疗效数字，也要看它与谁比较、随访多久、测量什么结局。理解试验设计，是判断所谓“突破”实际意义的重要一步。
+
+\section{从细胞健康走向全程健康管理}
+
+\subsection{降低风险，不能只依赖患病后的治疗}
+
+从细胞层面看，癌症预防可以理解为减少致癌损伤和相关危险暴露。世界卫生组织提出，避免烟草、减少酒精摄入、保持健康体重、规律运动以及在适宜人群中接种HPV和乙肝疫苗，均属于有证据支持的防癌措施。\cite{who}疫苗的作用在于降低相关感染及其后续癌症风险，并不是直接治疗已经形成的所有癌症。
+
+预防降低的是风险，而不是提供绝对保证。个体仍可能受到年龄、遗传背景和其他因素影响。由此出发，健康教育不应把患癌简单归因于个人“不够自律”，也不能将商业化的“提高免疫力”宣传等同于有效防癌。
+
+\subsection{合理筛查与及时诊治需要并重}
+
+早期诊断是对已经出现症状的人尽快明确病因，筛查则面向尚无相应症状的人群寻找异常。两者目的相关，但适用情境不同。\cite{who}筛查不能被理解为检查项目越多越好，而应考虑年龄、危险因素、检测性能和后续诊疗条件。
+
+解释筛查效果还需注意统计偏倚。例如，若诊断时间提前，而死亡时间没有改变，从确诊起计算的生存时间也会延长，这属于领先时间偏倚。筛查也可能发现终生不会引起症状或死亡的病变，造成过度诊断。因此，不能仅凭筛查后五年生存率提高，就断定筛查已经减少死亡，还应考察死亡率变化及相关伤害。\cite{screening}
+
+\subsection{长期随访、生活质量与医疗可及性}
+
+癌症防治的目标不能停留在检查结果转阴。患者可能需要康复、营养支持、心理支持和治疗后不良反应管理；对于暂时难以治愈的疾病，延缓进展、减轻痛苦和维护生活质量同样有价值。舒缓照护可以根据需求与抗肿瘤治疗共同开展，并不意味着放弃一切治疗。\cite{palliative}
+
+“医学上能够治愈”与“每一位患者都能获得治愈机会”之间，还存在现实距离。检测、药物、治疗设施及连续随访的可及性，会影响技术能否转化为实际获益。\cite{who}因此，讨论癌症治愈不能只关注实验室突破，也需要关注医疗服务如何覆盖患者。对于长期生存者，健康的恢复还意味着能够回到家庭、学习、工作与社会生活之中。
+
+\section{作为课程学习者的理解与思考}
+
+\subsection{我对“可以治愈”的理解：用条件判断替代笼统判断}
+
+综合前文证据，我赞成“部分癌症可以治愈”，同时认为这句话需要附带条件。睾丸生殖细胞肿瘤说明转移并不自动排除治愈机会；APL说明明确的细胞异常可以成为治疗突破口；胰腺癌的数据则提醒人们，当前医学仍有显著局限。这些不同结局共同构成我作出判断的依据。
+
+作为学生，我不具备替患者选择治疗方案的能力，但可以学习提出更准确的问题：讨论的是哪种癌症，患者处于什么阶段，所谓成功指病灶缩小、延缓复发还是延长生命？在我看来，这种提问能力是本课程能够带来的实际收获。它使健康知识从记住一个结论，进一步发展为判断结论何时成立、何时仍需保留意见。
+
+\subsection{我对“健康”的理解：兼顾生存时间与生活质量}
+
+细胞层面的治疗成功，最终需要落实到一个人的生活中。我认为，延长生命十分重要，患者能否保留基本功能、承受治疗负担以及按照自己的意愿生活，也应进入讨论。对于治愈机会较高的患者，治疗目标应充分重视长期获益；对于疾病难以根治的患者，缓解疼痛、维持功能和支持家庭，同样是值得认真追求的结果。
+
+这并不意味着可以脱离证据随意选择轻或重的治疗，而是需要结合疾病风险、实际获益与患者意愿作出判断。DYNAMIC研究中减少部分化疗而保持相近群体结局的思路，使我看到保护正常细胞与控制癌细胞可以共同成为治疗优化的目标。因此，我更愿意从“患者获得了什么”评价医学进步，而不只看药物名称、技术新旧或治疗强度。
+
+\subsection{我能落实的行动：证据意识、风险预防与共情}
+
+对普通学生而言，这种理解首先可以用于辨别健康信息。看到“某疗法治好癌症”的报道时，我会核对原始来源，并关注研究人群、比较对象、结局指标和随访时间。个别患者的经历可以带来希望，但判断普遍效果仍需更系统的证据。其次，我会把避免烟草、适当运动、按适用建议接种疫苗等措施理解为降低风险的长期行动，避免把健康管理变成对单一食品或保健品的依赖。
+
+最后，我认为科学理解应当增加对患者的尊重。癌症与多种因素有关，治疗结局也受到医疗资源和个体差异影响，不能把患癌或复发归结为不自律、不乐观或不够努力。学生能够提供的支持，包括减少污名化、倾听真实需要、尊重隐私和就医选择。这些行动不能替代医学治疗，但可以减少患者承受的额外压力，也是把课程知识转化为健康责任的一部分。
+
+\section{结论}
+
+癌症可以治愈吗？依据现有知识，答案是有条件的肯定。部分癌症已经能够通过规范治疗获得治愈，部分癌症可以长期控制，仍有部分癌症难以治愈。决定这一结局的不是“癌症”这一名称本身，而是癌种、分期、分子特征、患者状态及治疗条件的共同作用。完全缓解和较高五年生存率具有积极意义，但均不能自动等同于永久治愈。
+
+从细胞与人体健康的关系出发，癌症说明人体稳态依赖多层次调控。分化治疗、分子靶向和免疫干预展示了理解机制的价值，残留风险监测则提示要在疗效与损伤之间改善决策。我由此形成的观点是：以严格证据判断治愈的条件，以患者的生存时间、生活质量和治疗可及性评价治疗价值，并在承认困难的同时保留有依据的希望。
+
+\clearpage
+\begin{thebibliography}{99}
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\zihao{5}
+\setstretch{1.2}
+\raggedright
+\interlinepenalty=10000
+\setlength{\itemsep}{0.65em}
+\setlength{\parskip}{0pt}
+
+\bibitem{who}
+WORLD HEALTH ORGANIZATION. Cancer[EB/OL]. [2026-10-15].
+\par\nobreak\url{https://www.who.int/news-room/fact-sheets/detail/cancer}.
+
+\bibitem{nciwhat}
+NATIONAL CANCER INSTITUTE. What Is Cancer?[EB/OL]. [2026-10-15].
+\par\nobreak\url{https://www.cancer.gov/about-cancer/understanding/what-is-cancer}.
+
+\bibitem{hanahan}
+HANAHAN D. Hallmarks of cancer: new dimensions[J]. Cancer Discovery,
+2022, 12(1): 31-46.
+\par\nobreak\url{https://doi.org/10.1158/2159-8290.CD-21-1059}.
+
+\bibitem{prognosis}
+NATIONAL CANCER INSTITUTE. Understanding Cancer Prognosis[EB/OL].
+[2026-10-15].
+\par\nobreak\url{https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis}.
+
+\bibitem{greaves}
+GREAVES M, MALEY C C. Clonal evolution in cancer[J]. Nature,
+2012, 481(7381): 306-313.
+\par\nobreak\url{https://doi.org/10.1038/nature10762}.
+
+\bibitem{luond}
+LÜÖND F, TIEDE S, CHRISTOFORI G. Breast cancer as an example of tumour
+heterogeneity and tumour cell plasticity during malignant progression[J].
+British Journal of Cancer, 2021, 125: 164-175.
+\par\nobreak\url{https://doi.org/10.1038/s41416-021-01328-7}.
+
+\bibitem{immunotherapy}
+NATIONAL CANCER INSTITUTE. Immunotherapy to Treat Cancer[EB/OL].
+[2026-10-15].
+\par\nobreak\url{https://www.cancer.gov/about-cancer/treatment/types/immunotherapy}.
+
+\bibitem{chemotherapy}
+NATIONAL CANCER INSTITUTE. Chemotherapy to Treat Cancer[EB/OL].
+[2026-10-15].
+\par\nobreak\url{https://www.cancer.gov/about-cancer/treatment/types/chemotherapy}.
+
+\bibitem{dynamic2022}
+TIE J, COHEN J D, LAHOUEL K, et al. Circulating tumor DNA analysis guiding
+adjuvant therapy in stage II colon cancer[J]. New England Journal of
+Medicine, 2022, 386(24): 2261-2272.
+\par\nobreak\url{https://doi.org/10.1056/NEJMoa2200075}.
+
+\bibitem{dynamic2025}
+TIE J, WANG Y, LO S N, et al. Circulating tumor DNA analysis guiding
+adjuvant therapy in stage II colon cancer: 5-year outcomes of the
+randomized DYNAMIC trial[J]. Nature Medicine, 2025, 31: 1509-1518.
+\par\nobreak\url{https://doi.org/10.1038/s41591-025-03579-w}.
+
+\bibitem{breast}
+NATIONAL CANCER INSTITUTE. Cancer Stat Facts: Female Breast Cancer[EB/OL].
+[2026-10-15].
+\par\nobreak\url{https://seer.cancer.gov/statfacts/html/breast.html}.
+
+\bibitem{pancreas}
+NATIONAL CANCER INSTITUTE. Cancer Stat Facts: Pancreatic Cancer[EB/OL].
+[2026-10-15].
+\par\nobreak\url{https://seer.cancer.gov/statfacts/html/pancreas.html}.
+
+\bibitem{testicular}
+PDQ ADULT TREATMENT EDITORIAL BOARD. Testicular Cancer Treatment
+(PDQ\textregistered): Health Professional Version[EB/OL].
+Bethesda: National Cancer Institute[2026-10-15].
+\par\nobreak\url{https://www.cancer.gov/types/testicular/hp/testicular-treatment-pdq}.
+
+\bibitem{aplbiology}
+PDQ PEDIATRIC TREATMENT EDITORIAL BOARD. Childhood Acute Promyelocytic
+Leukemia Treatment (PDQ\textregistered): Health Professional Version[EB/OL].
+Bethesda: National Cancer Institute[2026-10-15].
+\par\nobreak\url{https://www.cancer.gov/types/leukemia/hp/child-aml-treatment-pdq/childhood-apl-treatment-pdq}.
+
+\bibitem{lococo}
+LO-COCO F, AVVISATI G, VIGNETTI M, et al. Retinoic acid and arsenic
+trioxide for acute promyelocytic leukemia[J]. New England Journal of
+Medicine, 2013, 369(2): 111-121.
+\par\nobreak\url{https://doi.org/10.1056/NEJMoa1300874}.
+
+\bibitem{treatment}
+NATIONAL CANCER INSTITUTE. Types of Cancer Treatment[EB/OL].
+[2026-10-15].
+\par\nobreak\url{https://www.cancer.gov/about-cancer/treatment/types}.
+
+\bibitem{targeted}
+NATIONAL CANCER INSTITUTE. Targeted Therapy to Treat Cancer[EB/OL].
+[2026-10-15].
+\par\nobreak\url{https://www.cancer.gov/about-cancer/treatment/types/targeted-therapies}.
+
+\bibitem{checkpoint}
+NATIONAL CANCER INSTITUTE. Immune Checkpoint Inhibitors[EB/OL].
+[2026-10-15].
+\par\nobreak\url{https://www.cancer.gov/about-cancer/treatment/types/immunotherapy/checkpoint-inhibitors}.
+
+\bibitem{wolchok}
+WOLCHOK J D, CHIARION-SILENI V, RUTKOWSKI P, et al. Final, 10-year
+outcomes with nivolumab plus ipilimumab in advanced melanoma[J].
+New England Journal of Medicine, 2025, 392(1): 11-22.
+\par\nobreak\url{https://doi.org/10.1056/NEJMoa2407417}.
+
+\bibitem{screening}
+NATIONAL CANCER INSTITUTE. What Cancer Screening Statistics Really
+Tell Us[EB/OL]. [2026-10-15].
+\par\nobreak\url{https://www.cancer.gov/about-cancer/screening/research/what-screening-statistics-mean}.
+
+\bibitem{palliative}
+WORLD HEALTH ORGANIZATION. Palliative care[EB/OL]. [2026-10-15].
+\par\nobreak\url{https://www.who.int/news-room/fact-sheets/detail/palliative-care}.
+
+\end{thebibliography}
+\end{document}
