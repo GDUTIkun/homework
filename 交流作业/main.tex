@@ -1,40 +1,40 @@
-% !TeX program = xelatex
+% !LW recipe = latexmk: xelatex（推荐）
 \documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
 
-\usepackage[left=23mm,right=23mm,top=23mm,bottom=19mm]{geometry}
+\usepackage[margin=24mm]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,float}
 \usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
 \usepackage{subcaption}
 \usepackage{xcolor,fancyhdr,listings}
 \usepackage[hidelinks]{hyperref}
 
-\definecolor{inkblue}{HTML}{1C3C56}
-\definecolor{rulegray}{HTML}{D7E0E5}
-\definecolor{codegray}{HTML}{F5F7F8}
 \ctexset{
-  section={format=\Large\bfseries\color{inkblue}\raggedright,
-           beforeskip=1.25ex,afterskip=0.85ex},
+  section={format=\Large\bfseries\raggedright,
+           beforeskip=2ex,afterskip=1.1ex},
   subsection={format=\normalsize\bfseries\raggedright,
-              beforeskip=1.05ex,afterskip=0.5ex}
+              beforeskip=1.6ex,afterskip=0.7ex}
 }
-\captionsetup{skip=5pt}
-\captionsetup[subfigure]{font=small,skip=4pt}
-\setlength{\intextsep}{5pt}
+\captionsetup{skip=7pt,justification=centering}
+\captionsetup[subfigure]{font=small,skip=5pt}
+\setlength{\intextsep}{10pt}
 \setlength{\headheight}{15pt}
 \setlength{\footskip}{9mm}
-\linespread{1.10}
+\setlength{\parskip}{4pt}
+\linespread{1.18}
+\raggedbottom
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{inkblue}电力拖动自动控制系统}
-\fancyhead[R]{\small\color{inkblue}交流作业 1}
+\fancyhead[L]{\small 电力拖动自动控制系统}
+\fancyhead[R]{\small 交流作业 1}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \hypersetup{pdftitle={基频以下三相异步电动机四种 VVVF 控制的 Simulink 仿真}}
+\renewcommand{\lstlistingname}{代码}
 
 \newcommand{\rpm}{\mathrm{r/min}}
 \newcommand{\nm}{\mathrm{N\cdot m}}
-\newcommand{\phasor}[1]{\underline{#1}}
-\newcommand{\reportfigure}[4][width=.92\linewidth]{%
+\newcommand{\phasor}[1]{\dot{#1}}
+\newcommand{\reportfigure}[4][width=.88\linewidth]{%
   \begin{figure}[H]
     \centering
     \includegraphics[#1]{#2}
@@ -42,72 +42,61 @@
   \end{figure}%
 }
 \newcommand{\reportpanel}[3]{%
-  \begin{subfigure}[t]{.485\linewidth}
+  \begin{subfigure}[t]{.48\linewidth}
     \centering
-    \includegraphics[width=\linewidth]{#1}
+    \includegraphics[width=\linewidth,height=.74\linewidth,keepaspectratio]{#1}
     \caption{#2}\label{#3}
   \end{subfigure}%
 }
 
 \lstset{
   language=Matlab,
-  basicstyle=\ttfamily\fontsize{8.5}{9.4}\selectfont,
-  keywordstyle=\color{inkblue}\bfseries,
-  commentstyle=\color{black!65},
-  backgroundcolor=\color{codegray},
+  basicstyle=\ttfamily\fontsize{9.5}{11.5}\linespread{1}\selectfont,
+  keywordstyle=\bfseries,
+  backgroundcolor=\color{black!3},
   columns=fullflexible,
   keepspaces=true,
   showstringspaces=false,
   breaklines=true,
   numbers=left,
-  numberstyle=\tiny\color{black!55},
+  numberstyle=\scriptsize,
   numbersep=7pt,
   xleftmargin=19pt,
   frame=single,
-  rulecolor=\color{rulegray},
-  framesep=4pt,
-  aboveskip=3pt,
-  belowskip=4pt
+  rulecolor=\color{black!18},
+  framesep=5pt,
+  aboveskip=7pt,
+  belowskip=9pt
 }
 
 \begin{document}
 \thispagestyle{plain}
 
 \begin{center}
-  {\zihao{2}\bfseries\color{inkblue}
-    基频以下三相异步电动机\\[3pt]
-    四种 VVVF 控制的 Simulink 仿真\par}
+  {\zihao{2}\bfseries
+    三相异步电动机 VVVF 控制 Simulink 仿真\par}
   \vspace{5pt}
-  {\small 电力拖动自动控制系统\quad 交流作业 1\par}
 \end{center}
 
-\noindent\textbf{摘要}\quad
-以教材图 6-13 为参照，对比恒压频比、恒定子磁通、恒气隙磁通和恒转子磁通四种控制。
-选用 4 kW 鼠笼异步电动机，在 25 Hz 供电下逐点给定转速，得到稳态机械特性和目标磁链幅值。
-同工况下，三种电压补偿方式均减小了给定转矩对应的转速降落，恒转子磁通方式的转矩与转速降落近似成正比。
 
-\section{a 恒压频比控制}\label{sec:a}
+\section{仿真模型与工况}\label{sec:setup}
 
-\subsection{控制原理}
-基频以下，恒压频比控制令定子端电压基波幅值与频率 \(f_1\) 成正比。
-教材图 6-12 中，定子端电压与定子感应电动势满足
-\(\phasor{U}_s=R_s\phasor{I}_s+\phasor{E}_s\)，定子磁通与 \(E_s/\omega_1\) 成正比，
-其中 \(\omega_1=2\pi f_1\)。在低频带载时，定子电阻压降占端电压的比例增大，
-使定子感应电动势及磁通降低，因此端电压按频率缩放会限制低频带载能力。
+a、b、c、d 分别代表恒压频比、
+恒定子磁通、恒气隙磁通和恒转子磁通控制。四种方式都用表~\ref{tab:motor} 所列电机。
+模型用SPWM生成门极信号，驱动两电平逆变器。
+电机模块选用 \texttt{Speed w} 端口输入转速，
+测量总线记录转速、电磁转矩和磁链。
 
-\subsection{共用仿真模型与扫速工况}
-四种控制使用同一台三相鼠笼异步电动机。控制模块经 SPWM 生成门极脉冲，驱动两电平逆变器。
-电机采用 \texttt{Speed w} 输入，测量端记录转速、转矩和相应磁链。
-表~\ref{tab:motor} 和图~\ref{fig:preset} 给出电机参数及预设选项，总体模型见图~\ref{fig:a-system}。
 
-\par\smallskip
-\noindent
-\begin{minipage}[c]{.52\linewidth}
+\par\medskip\noindent
+\begin{minipage}[t]{.51\linewidth}
+  \vspace{0pt}
   \centering
-  \captionsetup{hypcap=false}
+  \captionsetup{hypcap=false,position=top}
   \captionof{table}{共用电机参数与标幺基准}\label{tab:motor}
-  \footnotesize
-  \renewcommand{\arraystretch}{0.94}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.08}
   \begin{tabular}{@{}lr@{}}
     \toprule
     参数 & 数值 \\
@@ -120,222 +109,213 @@
     转矩基值 & \(25.46\,\nm\) \\
     定子电阻 \(R_s\) & \(0.03513\,\mathrm{pu}\) \\
     转子折算电阻 \(R'_r\) & \(0.03488\,\mathrm{pu}\) \\
-    基频定、转子漏抗 \(X_{\ell s,b},X'_{\ell r,b}\) & 各 \(0.04586\,\mathrm{pu}\) \\
+    基频定、转子漏抗 \(X_{ls,b},X'_{lr,b}\) & 各 \(0.04586\,\mathrm{pu}\) \\
     基频励磁电抗 \(X_{m,b}\) & \(1.352\,\mathrm{pu}\) \\
     \bottomrule
   \end{tabular}
 \end{minipage}\hfill
-\begin{minipage}[c]{.47\linewidth}
+\begin{minipage}[t]{.45\linewidth}
+  \vspace{0pt}
   \centering
-  \captionsetup{hypcap=false}
-  \includegraphics[width=\linewidth]{figures/a/电机参数.png}
+  \captionsetup{hypcap=false,position=top}
   \captionof{figure}{异步电机预设与机械输入方式}\label{fig:preset}
+  \includegraphics[width=\linewidth]{figures/a/电机参数.png}
 \end{minipage}
-\par\smallskip
-
-供电频率为 \(25\,\mathrm{Hz}\)，同步转速 \(n_1=60f_1/n_p=750\,\rpm\)。
-机械端从 \(n_1\) 到零速共扫 41 个点，间隔 \(18.75\,\rpm\)，每点保持 \(1\,\mathrm{s}\)，
-取末尾 5 个电周期（\(0.2\,\mathrm{s}\)）的平均值。
-载波频率为 \(2.5\,\mathrm{kHz}\)，离散步长为 \(10\,\mu\mathrm{s}\)。
-
-\reportfigure[width=.83\linewidth]{figures/a/整体图.png}
-  {恒压频比控制总体模型}{fig:a-system}
+\par\medskip
 
 \clearpage
-\subsection{Simulink 实现}
-图~\ref{fig:a-control} 中，频率信号一路乘 \(2\pi\) 并积分得到电角度。
-叠加三相相位偏置后取正弦，得到三相单位波形。另一路将频率换算为调制幅值，归一化并限幅，
-最后与单位波形相乘，得到送入 SPWM 模块的三相调制信号。
-
-\reportfigure{figures/a/VF_a.png}{恒压频比控制的三相调制信号生成}{fig:a-control}
-
-\subsection{仿真结果}
-本节结果取自 \(700\,\mathrm{V}\) 直流母线工况。定义转差率 \(s=(n_1-n)/n_1\)、
-转差角频率 \(\omega_{\mathrm{sl}}=s\omega_1\) 和总漏感 \(L_{\sigma}=L_{\ell s}+L'_{\ell r}\)。
-由教材式 (6-28)，省略励磁支路后的电磁转矩为
-\begin{equation}
-  T_e=3n_p\left(\frac{U_s}{\omega_1}\right)^2
-      \frac{\omega_{\mathrm{sl}}R'_r}
-           {(sR_s+R'_r)^2+\omega_{\mathrm{sl}}^2L_{\sigma}^2}.
-  \label{eq:us}
-\end{equation}
-当转速从同步转速向下扫描时，转矩先升高，越过峰值后回落。
-图~\ref{fig:a-speed} 中的采样峰值约为 \(65.8\,\nm\)，对应转速 \(300\,\rpm\)。
-零速点的平均转矩约为 \(61.0\,\nm\)。图中的 a 曲线也作为第~\ref{sec:b}、
-\ref{sec:c} 节在相同母线电压下的比较基准。
-
-\reportfigure[width=.77\linewidth]{figures/a/vf_a_torque_speed.png}
-  {\(25\,\mathrm{Hz}\)、\(700\,\mathrm{V}\) 直流母线下的恒压频比机械特性}{fig:a-speed}
-
-\clearpage
-\section{b 恒定子磁通控制}\label{sec:b}
+\section{恒压频比控制（a）}\label{sec:a}
 
 \subsection{控制原理}
-保持定子感应电动势与频率之比 \(E_s/\omega_1\) 恒定，可以维持定子总磁通。
-由教材式 (6-42)，端电压给定为
-\(\phasor{U}_s^\ast=\phasor{E}_s^\ast+R_s\widehat{\phasor{I}}_s\)，
-其中帽号表示按等效电路估算的相量。补偿定子电阻压降后，用教材式 (6-44) 近似计算转矩，
+基频以下，恒压频比控制保持 \(U_s/\omega_1\) 恒定，其中 \(U_s\) 为定子端基波相电压有效值，
+\(\omega_1=2\pi f_1\)。定子电压满足
+\(\phasor{U}_s=R_s\phasor{I}_s+\phasor{E}_s\)。定子全磁通 \(\Phi_{ms}\)
+与 \(E_s/f_1\) 成正比。低频带载时，定子电阻压降占端电压的比例较大，带载能力随之减弱。
+
+令 \(s=(n_1-n)/n_1\) 为转差率，\(s\omega_1\) 为转差电角频率，\(L_{ls}\) 和 \(L'_{lr}\)
+分别为定子漏感和折算转子漏感。忽略励磁电流 \(I_0\)得到
 \begin{equation}
-  T_e=3n_p\left(\frac{E_s}{\omega_1}\right)^2
-      \frac{\omega_{\mathrm{sl}}R'_r}
-           {R_r'^2+\omega_{\mathrm{sl}}^2 L_{\sigma}^2}.
-  \label{eq:es}
+  T_e=3n_p\left(\frac{U_s}{\omega_1}\right)^2
+      \frac{s\omega_1 R'_r}
+           {(sR_s+R'_r)^2+s^2\omega_1^2(L_{ls}+L'_{lr})^2}.
+  \label{eq:us}
 \end{equation}
-在该近似下，转矩曲线仍有峰值，临界转差率为 \(R'_r/(\omega_1 L_{\sigma})\)。
 
-\subsection{总体模型与仿真工况}
-图~\ref{fig:b-system} 所示的模型沿用 a 的 SPWM、逆变器和机械端扫速设置。
-电机测量总线提供转速、电磁转矩及定子磁链，补偿子模块用转速信号估算转差率。
-供电频率为 \(25\,\mathrm{Hz}\)，直流母线电压为 \(700\,\mathrm{V}\)。
+\subsection{Simulink}
 
-\reportfigure[width=.98\linewidth]{figures/b/整体图.png}
-  {恒定子磁通控制总体模型}{fig:b-system}
+\reportfigure[width=.95\linewidth]{figures/a/整体图.png}
+  {恒压频比控制）}{fig:a-system}
 
-\subsection{压降补偿模块及代码}
-图~\ref{fig:b-control} 的 MATLAB Function 以三相感应电动势参考、频率、经一拍延时的转速
-和电机参数为输入。先按 \(s=1-w_{\mathrm{pu}}/f_{\mathrm{pu}}\) 求转差率，
-再用从 \(E_s\) 处看入的等效导纳估算定子电流，把 \(R_s\widehat{\phasor{I}}_s\) 转换为三相瞬时补偿量，
-与参考信号相加并限幅。三个补偿模块都采用同一种三相换算。
-对参考量 \(\boldsymbol e=(e_a,e_b,e_c)^{\mathsf T}\)，其正交分量为
-\(\boldsymbol q=(e_c-e_b,e_a-e_c,e_b-e_a)^{\mathsf T}/\sqrt{3}\)，
-补偿系数 \(H\) 对应的三相补偿量为
-\(\operatorname{Re}(H)\boldsymbol e+\operatorname{Im}(H)\boldsymbol q\)。
+\newpage
+图~\ref{fig:a-control} 中，频率给定一路乘 \(2\pi\) 并积分得到电角度，
+加入三相相位偏置后生成三相单位正弦波。另一路将频率换算为调制幅值，经归一化和限幅后
+与单位正弦波相乘，得到送入 SPWM 模块的三相调制信号。
 
-\clearpage
-\reportfigure[width=.88\linewidth]{figures/b/Stator_Flux_Control.png}
-  {根据转差率估算定子电阻压降的补偿子模块}{fig:b-control}
-\lstinputlisting{figures/b/Stator_Drop_From_Slip.m}
+\reportfigure[width=.82\linewidth]{figures/a/VF_a.png}
+  {恒压频比控制的三相调制信号生成}{fig:a-control}
 
 \subsection{仿真结果}
-图~\ref{fig:b-results} 中，机械特性峰值约为 \(132.2\,\nm\)，对应转速 \(187.5\,\rpm\)。
-与同为 \(700\,\mathrm{V}\) 的 a 曲线相比，b 在相同转速下能提供更大的转矩。
-扫速各点的平均定子磁链幅值约为 \(0.967\) 至 \(1.014\,\mathrm{pu}\)，
-相对 \(1\,\mathrm{pu}\) 的最大绝对偏差约为 \(3.3\%\)。
+式~\eqref{eq:us} 表明，随转差增大，电磁转矩先升高再回落。
+在图~\ref{fig:a-speed} 的 \(700\,\mathrm{V}\) 工况下，采样峰值为 \(65.8\,\nm\)，
+对应转速 \(300\,\rpm\)，零速点转矩为 \(61.0\,\nm\)。
+
+\reportfigure[width=.69\linewidth]{figures/a/vf_a_torque_speed.png}
+  {恒压频比机械特性（\(25\,\mathrm{Hz}\)，\(700\,\mathrm{V}\) 直流母线）}{fig:a-speed}
+
+\clearpage
+\section{恒定子磁通控制（b）}\label{sec:b}
+
+\subsection{控制原理}
+保持 \(E_s/f_1\) 恒定可维持定子全磁通 \(\Phi_{ms}\)。
+端电压给定为 \(\phasor{U}_s^\ast=\phasor{E}_s^\ast+R_s\phasor{I}_s\)。
+忽略励磁电流 \(I_0\)，得到电磁转矩
+\begin{equation}
+  T_e=3n_p\left(\frac{E_s}{\omega_1}\right)^2
+      \frac{s\omega_1 R'_r}
+           {(R'_r)^2+s^2\omega_1^2(L_{ls}+L'_{lr})^2}.
+  \label{eq:es}
+\end{equation}
+临界转差率为 \(s_m=R'_r/[\omega_1(L_{ls}+L'_{lr})]\)。
+
+\subsection{Simulink}
+
+
+\reportfigure[width=.95\linewidth]{figures/b/整体图.png}
+  {恒定子磁通控制总体模型}{fig:b-system}
+
+\reportfigure[width=.80\linewidth]{figures/b/Stator_Flux_Control.png}
+  {定子电阻压降补偿子模块}{fig:b-control}
+
+\newpage
+三个补偿子模块采用相同的三相换算。由正序参考量
+\(\boldsymbol e=(e_a,e_b,e_c)^{\mathsf T}\) 构造正交分量
+\(\boldsymbol q=(e_c-e_b,e_a-e_c,e_b-e_a)^{\mathsf T}/\sqrt{3}\)。
+给定复数压降系数 \(H\)，三相补偿量为
+\(\operatorname{Re}(H)\boldsymbol e+\operatorname{Im}(H)\boldsymbol q\)。
+
+\lstinputlisting[caption={定子电阻压降计算},label={lst:stator}]{figures/b/Stator_Drop_From_Slip.m}
+
+\subsection{仿真结果}
+采样峰值为 \(132.2\,\nm\)，对应转速 \(187.5\,\rpm\)（\(s=0.75\)）。
 
 \begin{figure}[H]
   \centering
-  \reportpanel{figures/b/vf_b_torque_speed.png}{机械特性，a 为虚线基准}{fig:b-speed}
+  \reportpanel{figures/b/vf_b_torque_speed.png}{机械特性（虚线为 a）}{fig:b-speed}
   \hfill
   \reportpanel{figures/b/vf_b_stator_flux.png}{定子磁链幅值}{fig:b-flux}
-  \caption{\(25\,\mathrm{Hz}\)、\(700\,\mathrm{V}\) 直流母线下的恒定子磁通仿真结果}
+  \caption{恒定子磁通仿真结果（\(25\,\mathrm{Hz}\)，\(700\,\mathrm{V}\) 直流母线）}
   \label{fig:b-results}
 \end{figure}
 
 \clearpage
-\section{c 恒气隙磁通控制}\label{sec:c}
+\section{恒气隙磁通控制（c）}\label{sec:c}
 
 \subsection{控制原理}
-气隙磁通与 \(E_g/\omega_1\) 成正比。为维持气隙磁通，逆变器给定电压需要补偿
-定子电阻和定子漏抗上的相量压降，即
-\(\phasor{U}_s^\ast=\phasor{E}_g^\ast+(R_s+jX_{\ell s})\widehat{\phasor{I}}_s\)。
-由教材式 (6-49) 和式 (6-50)，
+气隙磁通 \(\Phi_m\) 与 \(E_g/\omega_1\) 成正比。
+端电压需补偿定子电阻及定子漏抗压降 \(\phasor{U}_s^\ast=\phasor{E}_g^\ast+(R_s+j\omega_1L_{ls})\phasor{I}_s\)。
+电磁转矩及临界转差率
 \begin{equation}
   T_e=3n_p\left(\frac{E_g}{\omega_1}\right)^2
-      \frac{\omega_{\mathrm{sl}}R'_r}
-           {R_r'^2+\omega_{\mathrm{sl}}^2 (L_{\ell r}')^2},
+      \frac{s\omega_1 R'_r}
+           {(R'_r)^2+s^2\omega_1^2(L'_{lr})^2},
   \qquad
-  s_{m,c}=\frac{R'_r}{\omega_1 L'_{\ell r}}.
+  s_m=\frac{R'_r}{\omega_1 L'_{lr}}.
   \label{eq:eg}
 \end{equation}
-转矩式中的漏感为转子折算漏感，因此在相同电机和供电频率下，c 的理论临界转差率大于 b 的临界转差率。
 
-\subsection{总体模型与仿真工况}
-图~\ref{fig:c-system} 的机械输入沿用 a 的逐点扫速设置。电机测量总线同时记录定子磁链与气隙磁链，
-本节以气隙磁链作为控制效果的判据。供电频率为 \(25\,\mathrm{Hz}\)，直流母线电压为 \(700\,\mathrm{V}\)。
 
-\reportfigure[width=.98\linewidth]{figures/c/整体图.png}
+\subsection{Simulink}
+图~\ref{fig:c-system} 增加了气隙磁链测量。图~\ref{fig:c-control} 的补偿模块从气隙节点计算
+转子支路与励磁支路的导纳
+\(Y'_r=s/(R'_r+js\omega_1 L'_{lr})\) 和 \(Y_m=1/(j\omega_1 L_m)\)，
+用 \(\phasor{I}_s=(Y'_r+Y_m)\phasor{E}_g^\ast\) 估算定子电流。
+模块将定子阻抗压降换算为三相补偿量，再与参考信号相加并限幅。实现见代码~\ref{lst:airgap}。
+
+\reportfigure[width=.95\linewidth]{figures/c/整体图.png}
   {恒气隙磁通控制总体模型}{fig:c-system}
 
-\subsection{压降补偿模块及代码}
-图~\ref{fig:c-control} 的补偿子模块以气隙电动势参考、频率、转速和电机参数为输入。
-从气隙节点分别计算转子支路和励磁支路的导纳
-\(Y'_r=s/(R'_r+jsX'_{\ell r})\) 和 \(Y_m=1/(jX_m)\)，
-用 \(\widehat{\phasor{I}}_s=(Y'_r+Y_m)\phasor{E}_g^\ast\) 估算定子电流。
-定子阻抗压降转成三相补偿量后与参考相加并限幅。
+\reportfigure[width=.70\linewidth]{figures/c/AirGap_Flux_Control_c.png}
+  {定子电阻与漏抗压降补偿子模块}{fig:c-control}
 
-\clearpage
-\reportfigure[width=.76\linewidth]{figures/c/AirGap_Flux_Control_c.png}
-  {根据气隙节点两支路导纳估算定子阻抗压降}{fig:c-control}
-\lstinputlisting{figures/c/AirGap_Drop_From_Slip.m}
+\newpage
+\lstinputlisting[caption={恒气隙磁通的定子阻抗压降计算},label={lst:airgap}]{figures/c/AirGap_Drop_From_Slip.m}
 
 \subsection{仿真结果}
-将电机标幺参数代入式~\eqref{eq:eg}，得 \(s_{m,c}=0.03488/(0.5\times0.04586)\approx1.52\)。
-仿真覆盖 \(0\le s\le1\)，所以 c 曲线至零速仍未回弯，末点转矩约为 \(256.8\,\nm\)。
-图~\ref{fig:c-results} 中的气隙磁链幅值约为 \(0.972\) 至 \(1.015\,\mathrm{pu}\)，
-相对给定的最大绝对偏差约为 \(2.8\%\)。
+计算得 \(s_m=0.03488/(0.5\times0.04586)\approx1.52\)，
+超出本次扫速范围 \(0\le s\le1\)。图~\ref{fig:c-results} 中的 c 曲线到零速仍未越过峰值，
+此时的转矩为 \(256.8\,\nm\)。气隙磁链幅值在 \(0.972\)～\(1.015\,\mathrm{pu}\) 之间，
+相对于 \(1\,\mathrm{pu}\) 给定值的最大绝对偏差为 \(2.8\%\)。
 
 \begin{figure}[H]
   \centering
-  \reportpanel{figures/c/vf_c_torque_speed.png}{机械特性，叠加 a、b 作为基准}{fig:c-speed}
+  \reportpanel{figures/c/vf_c_torque_speed.png}{机械特性（含 a、b 对照曲线）}{fig:c-speed}
   \hfill
   \reportpanel{figures/c/vf_c_airgap_flux.png}{气隙磁链幅值}{fig:c-flux}
-  \caption{\(25\,\mathrm{Hz}\)、\(700\,\mathrm{V}\) 直流母线下的恒气隙磁通仿真结果}
+  \caption{恒气隙磁通仿真结果（\(25\,\mathrm{Hz}\)，\(700\,\mathrm{V}\) 直流母线）}
   \label{fig:c-results}
 \end{figure}
 
 \clearpage
-\section{d 恒转子磁通控制}\label{sec:d}
+\section{恒转子磁通控制（d）}\label{sec:d}
 
 \subsection{控制原理}
-保持折算到定子侧的转子感应电动势比值 \(E'_r/\omega_1\) 恒定，可以维持转子总磁通。
-在定子电阻和定子漏抗补偿之外，给定电压还需计入转子漏抗压降。由教材式 (6-54)，
+保持折算转子感应电动势与定子角频率之比 \(E'_r/\omega_1\) 恒定，可维持转子全磁通
+\(\Phi_{mr}\)。端电压给定需补偿定子电阻、定子漏抗及折算转子漏抗上的压降。
+按教材~\cite{ruan2016} 式~(6-53)，\(I'_r=E'_r/(R'_r/s)\)，代入式~(6-54) 得
 \begin{equation}
-  T_e=\frac{3n_p}{R'_r}\left(\frac{E'_r}{\omega_1}\right)^2\omega_{\mathrm{sl}},
+  T_e=3n_p\left(\frac{E'_r}{\omega_1}\right)^2\frac{s\omega_1}{R'_r},
   \qquad
-  \omega_{\mathrm{sl}}=\frac{2\pi n_p}{60}(n_1-n).
+  s\omega_1=\frac{2\pi n_p}{60}(n_1-n).
   \label{eq:er}
 \end{equation}
-因此，理想恒转子磁通时，电磁转矩与转速降落 \(\Delta n=n_1-n\) 成正比。
+恒转子磁通条件下，\(E'_r/\omega_1\) 为常数，电磁转矩与转速降落 \(\Delta n=n_1-n\) 成正比。
 
-\subsection{总体模型与仿真工况}
-图~\ref{fig:d-system} 的测量端分别记录定子、气隙和转子磁链，本节用转子磁链检查控制效果。
-转速仍由机械输入端逐点给定。供电频率为 \(25\,\mathrm{Hz}\)，直流母线电压为 \(850\,\mathrm{V}\)，
-与综合对比采用的设置一致。
+\subsection{Simulink 实现}
+图~\ref{fig:d-system} 在测量端增加了转子磁链通道。图~\ref{fig:d-control} 的补偿模块先求
+\(\phasor{I}'_r=s\phasor{E}'^{\ast}_r/R'_r\)，
+再由 \(\phasor{E}_g=\phasor{E}'^{\ast}_r+j\omega_1 L'_{lr}\phasor{I}'_r\)
+估算气隙电动势和励磁电流。励磁电流与转子折算电流之和给出定子电流。
+模块将定子阻抗压降与转子漏抗压降之和换算成三相补偿量，与参考相加后限幅。
+实现见代码~\ref{lst:rotor}。
 
-\reportfigure[width=.98\linewidth]{figures/d/整体图.png}
+\reportfigure[width=.95\linewidth]{figures/d/整体图.png}
   {恒转子磁通控制总体模型}{fig:d-system}
 
-\subsection{压降补偿模块及代码}
-图~\ref{fig:d-control} 的补偿子模块先根据转差率和转子电动势参考得到
-\(\widehat{\phasor{I}}'_r=s\phasor{E}_r'{}^\ast/R'_r\)，
-再由 \(\widehat{\phasor{E}}_g=\phasor{E}_r'{}^\ast+jX'_{\ell r}\widehat{\phasor{I}}'_r\)
-求得气隙电动势，并计入励磁支路电流以估算定子电流。
-将定子阻抗压降与转子漏抗压降相加，换算为三相补偿量，
-与电动势参考相加并限幅。
+\reportfigure[width=.70\linewidth]{figures/d/Rotor_Flux_Control_d.png}
+  {定子阻抗与转子漏抗压降补偿子模块}{fig:d-control}
 
-\clearpage
-\reportfigure[width=.76\linewidth]{figures/d/Rotor_Flux_Control_d.png}
-  {根据转差率估算定、转子压降的补偿子模块}{fig:d-control}
-\lstinputlisting{figures/d/Rotor_Drop_From_Slip.m}
+\newpage
+\lstinputlisting[caption={恒转子磁通的定、转子压降计算},label={lst:rotor}]{figures/d/Rotor_Drop_From_Slip.m}
 
 \subsection{仿真结果}
-图~\ref{fig:d-flux} 中的平均转子磁链幅值约为 \(0.957\) 至 \(1.018\,\mathrm{pu}\)，
-相对给定的最大绝对偏差约为 \(4.3\%\)。
-图~\ref{fig:comparison} 的 d 曲线总体接近直线。用全部 41 个点拟合转矩与转速降落的关系，
-所得斜率约为 \(0.488\,\nm/(\rpm)\)，决定系数 \(R^2\approx0.999\)，
-与式~\eqref{eq:er} 的预测一致。
+在 \(850\,\mathrm{V}\) 工况下，图~\ref{fig:d-flux} 中的平均转子磁链幅值在
+\(0.957\)～\(1.018\,\mathrm{pu}\) 之间，相对于 \(1\,\mathrm{pu}\) 给定值的最大绝对偏差为 \(4.3\%\)。
+对图~\ref{fig:comparison} 中 d 曲线的 41 个点作线性拟合，
+所得斜率为 \(0.488\,\nm/(\rpm)\)，决定系数 \(R^2=0.999\)，与式~\eqref{eq:er} 的线性趋势一致。
 
-\reportfigure[width=.59\linewidth]{figures/d/vf_d_rotor_flux.png}
-  {\(25\,\mathrm{Hz}\)、\(850\,\mathrm{V}\) 直流母线下的转子磁链幅值}{fig:d-flux}
+\reportfigure[width=.61\linewidth]{figures/d/vf_d_rotor_flux.png}
+  {转子磁链幅值（\(25\,\mathrm{Hz}\)，\(850\,\mathrm{V}\) 直流母线）}{fig:d-flux}
 
 \clearpage
 \section{四种控制方式的综合比较与结论}\label{sec:comparison}
 
-本节统一采用 \(25\,\mathrm{Hz}\)、\(850\,\mathrm{V}\) 直流母线下的四组记录。
-图~\ref{fig:comparison} 的横轴为电磁转矩，纵轴为转速，与教材图 6-13 的画法一致。
-表~\ref{tab:comparison} 的转速降落取自靠近同步转速的一支，通过相邻扫速点线性插值得到。
+本节统一使用 \(25\,\mathrm{Hz}\)、\(850\,\mathrm{V}\) 的原仿真记录~\cite{simulation}，
+其中 b 对应计入励磁支路的旧版补偿算法。
+图~\ref{fig:comparison} 沿用文献~\cite{ruan2016} 图~6-13 的坐标，即横轴为电磁转矩、纵轴为转速。
+表~\ref{tab:comparison} 的转速降落由靠近同步转速一侧的相邻扫速点线性插值得到。
 
-\reportfigure[width=.77\linewidth]{figures/d/vf_d_torque_speed.png}
-  {\(25\,\mathrm{Hz}\)、\(850\,\mathrm{V}\) 直流母线下四种 VVVF 控制的机械特性}{fig:comparison}
+\reportfigure[width=.67\linewidth]{figures/d/vf_d_torque_speed.png}
+  {四种 VVVF 控制的机械特性（\(25\,\mathrm{Hz}\)，\(850\,\mathrm{V}\) 直流母线）}{fig:comparison}
 
 \begin{table}[H]
   \centering
   \caption{同工况下的机械特性量化比较}\label{tab:comparison}
   \small
-  \setlength{\tabcolsep}{7pt}
+  \setlength{\tabcolsep}{8pt}
+  \renewcommand{\arraystretch}{1.12}
   \begin{tabular}{@{}lrrl@{}}
     \toprule
-    控制方式 & \(T_e=25\,\nm\) 时的 \(\Delta n\) & \(n=450\,\rpm\) 时的 \(T_e\) & 峰值或扫速端点 \\
+    控制方式 & \(T_e=25\,\nm\) 时的 \(\Delta n\) & \(n=450\,\rpm\) 时的 \(T_e\) & 峰值或零速转矩 \\
     \midrule
     a 恒压频比   & \(70.9\,\rpm\) & \(59.1\,\nm\)  & 峰值 \(62.6\,\nm\) \\
     b 恒定子磁通 & \(55.3\,\rpm\) & \(106.7\,\nm\) & 峰值 \(134.4\,\nm\) \\
@@ -345,14 +325,11 @@
   \end{tabular}
 \end{table}
 
-在 \(25\,\nm\) 时，b、c、d 的转速降落均小于 a，c 和 d 在这个工作点接近。
-随转差增大，a、b 的曲线出现峰值，c 在本次扫描内继续上升，d 近似保持线性。
-这些现象与教材中不同压降补偿方式对机械特性的影响相符。
-零速转矩是强制扫速获得的电磁转矩，实际连续运行能力还取决于电机电流、逆变器容量及温升限制。
+在 \(25\,\nm\) 时，三种压降补偿均减小了转速降落，c 和 d 在该工作点接近。
+随转差增大，a、b 在扫速范围内达到转矩峰值，c 到零速仍未越过峰值，d 的转矩近似线性增长。
+这些趋势与教材图~6-13 一致。表中的零速转矩为机械端强制给定零速时的电磁转矩，
+实际连续输出能力还受电机电流、逆变器容量与温升限制。
 
-\subsection*{依据与数据}
-{\small 教材《电力拖动自动控制系统——运动控制系统》第 6.3.3 节，
-第 126--128 页，图 6-12、图 6-13。仿真值由 \texttt{data/vvvf\_simulation\_data.mat}
-中 \(700\,\mathrm{V}\) 单项工况和 \(850\,\mathrm{V}\) 对比工况的记录计算。}
+
 
 \end{document}

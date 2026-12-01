@@ -1,0 +1,27 @@
+{
+  "latex-workshop.latex.build.enableMagicComments": true,
+  "latex-workshop.latex.outDir": "%DIR%/out",
+  "latex-workshop.latex.recipe.default": "latexmk: xelatex（推荐）",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk: xelatex（推荐）",
+      "tools": ["xelatexmk"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "xelatexmk",
+      "command": "latexmk",
+      "args": [
+        "-xelatex",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-halt-on-error",
+        "-outdir=out",
+        "%DOCFILE_EXT%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.autoClean.run": "never"
+}
