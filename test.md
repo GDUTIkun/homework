@@ -339,4 +339,29 @@ INT 21H
 
 编写程序，将输入数据存入STORE。
 
+LTEST:
+IN AL,80H
+TEST AL,08H
+JZ LTEST
+
+IN AL,81H
+MOV STORE,AL
+
+
+
+
+某外设的状态端口地址为300H，数据端口地址为301H。状态端口的D₅为BUSY信号，高电平表示忙碌。
+
+编写程序，将变量DATA1中的字节数据输出到外设。
+
+LTEST:
+MOV DX,300H
+IN AX,DX
+TEST AX,20H
+JNZ LTEST
+
+MOV DX,301H
+MOV AL,DATA1
+OUT DX,AL
+
 
